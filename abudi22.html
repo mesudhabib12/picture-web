@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABDU ART GALLERY</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #333;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #d8b46a;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.hero {
+  padding: 90px 8%;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.hero span {
+  color: #d8b46a;
+}
+
+.hero p {
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+.search {
+  padding: 13px;
+  width: 80%;
+  max-width: 400px;
+  border: 1px solid #555;
+  border-radius: 25px;
+  background: #222;
+  color: white;
+}
+
+.categories {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.categories button {
+  padding: 10px 20px;
+  margin: 5px;
+  border: 1px solid #d8b46a;
+  background: transparent;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.categories button:hover {
+  background: #d8b46a;
+  color: black;
+}
+
+.gallery {
+  padding: 20px 8% 70px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.art {
+  background: #1d1d1d;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.art:hover {
+  transform: translateY(-7px);
+}
+
+.art img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.art h3 {
+  padding: 15px 15px 5px;
+}
+
+.art p {
+  padding: 0 15px 15px;
+  color: #aaa;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid #333;
+  color: #888;
+}
+
+#viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000e;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+#viewer img {
+  max-width: 90%;
+  max-height: 85%;
+  border-radius: 10px;
+}
+
+#viewer button {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 30px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ABDU ART.</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+  </nav>
+</header><br>
+<div style="background: #d8b46a; border-radius: 50px; margin: 0 8%; padding: 15px;">
+  <p style="text-align: center; font-family: Arial, sans-serif;">You can click the picture name for further view</p>
+</div>
+<section class="hero">
+  <h1>Discover The World Of <span>Art</span></h1>
+  <p>Explore creativity, imagination and beautiful artwork.</p>
+  <input class="search" id="search"
+  placeholder="Search artwork..."
+  oninput="searchArt()">
+</section>
+
+<div class="categories">
+  <button onclick="filterArt('all')">All</button>
+  <button onclick="filterArt('painting')">Painting</button>
+  <button onclick="filterArt('nature')">Nature</button>
+  <button onclick="filterArt('modern')">Modern</button>
+</div>
+
+<section class="gallery" id="gallery">
+
+  <div class="art" data-category="painting">
+    <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600" onclick="openImage(this)">
+    <a href="https://www.pinterest.com/ideas/classic-flower-painting/922409146660/" style="text-decoration: none; color: inherit;"><h3>Classic Painting</h3></a>
+    <p>Traditional Art</p>
+  </div>
+
+  <div class="art" data-category="nature">
+    <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600" onclick="openImage(this)">
+    <a href="https://www.bing.com/images/search?q=nature+nature+collection&id=2A658870E978FEF00248235443D07EEDA357F9A4&FORM=IQFRBA" style="text-decoration: none; color: inherit;"><h3>Nature Beauty</h3></a>
+    <p>Nature Collection</p>
+  </div>
+
+  <div class="art" data-category="modern">
+    <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=600" onclick="openImage(this)">
+    <a href="https://www.pinterest.com/ideas/modern-art/922409146660/" style="text-decoration: none; color: inherit;"><h3>Modern Art</h3></a>
+    <p>Contemporary Art</p>
+  </div>
+
+  <div class="art" data-category="painting">
+    <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=600" onclick="openImage(this)">
+    <a href="https://www.pinterest.com/ideas/colorful-painting/922409146660/" style="text-decoration: none; color: inherit;"><h3>Colorful Painting</h3></a>
+    <p>Creative Collection</p>
+  </div>
+
+  <div class="art" data-category="nature">
+    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600" onclick="openImage(this)">
+    <a href="https://www.bing.com/images/search?q=mountain+view&id=2A658870E978FEF00248235443D07EEDA357F9A4&FORM=IQFRBA" style="text-decoration: none; color: inherit;"><h3>Mountain View</h3></a>
+    <p>Nature Photography</p>
+  </div>
+
+  <div class="art" data-category="modern">
+    <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?w=600" onclick="openImage(this)">
+    <a href="https://www.pinterest.com/ideas/abstract-art/922409146660/" style="text-decoration: none; color: inherit;"><h3>Abstract Art</h3></a>
+    <p>Modern Collection</p>
+  </div>
+
+</section>
+
+<section id="about" style="text-align:center;padding:50px 20px">
+  <h2>About Our Gallery</h2>
+  <p style="color:#aaa;margin-top:15px">
+    A place where creativity meets imagination.
+  </p>
+</section>
+
+<footer>
+  © 2026 ABDU ART GALLERY. All Rights Reserved.
+</footer>
+
+<div id="viewer" onclick="closeImage()">
+  <button onclick="closeImage()">×</button>
+  <img id="bigImage">
+</div>
+
+<script>
+function filterArt(category) {
+  document.querySelectorAll(".art").forEach(art => {
+    art.style.display =
+      category === "all" ||
+      art.dataset.category === category
+      ? "block" : "none";
+  });
+}
+
+function searchArt() {
+  let value = document.getElementById("search")
+    .value.toLowerCase();
+
+  document.querySelectorAll(".art").forEach(art => {
+    art.style.display =
+      art.innerText.toLowerCase().includes(value)
+      ? "block" : "none";
+  });
+}
+
+function openImage(img) {
+  document.getElementById("viewer").style.display = "flex";
+  document.getElementById("bigImage").src = img.src;
+}
+
+function closeImage() {
+  document.getElementById("viewer").style.display = "none";
+}
+</script>
+
+</body>
+</html>
